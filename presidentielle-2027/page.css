@@ -38,7 +38,7 @@ figure.chart svg{display:block;overflow:visible;font-variant-numeric:lining-nums
 .chart .row, .chart .series, .chart .end-label{transition:opacity .25s ease;}
 .chart .series path.line{transition:stroke .25s ease,opacity .25s ease;}
 .chart .dim{opacity:.22;}
-.chart .last-poll{stroke:var(--ink-faint);stroke-width:1;stroke-dasharray:3 3;shape-rendering:crispEdges;}
+.chart .last-poll{stroke:#CFCBC2;stroke-width:1;stroke-dasharray:3 3;shape-rendering:crispEdges;}
 .chart .rule{stroke:var(--ink-faint);stroke-width:1;shape-rendering:crispEdges;}
 
 /* tooltip */
