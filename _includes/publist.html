@@ -1,6 +1,7 @@
 {%- comment -%}
   Renders one list of publications from _data/publications.yml.
   Usage: {% include publist.html items=site.data.publications.articles %}
+  Empty values (as left by Pages CMS) count as missing: "x and x != empty".
 {%- endcomment -%}
 <ol class="publist">
 {%- for p in include.items %}
@@ -15,7 +16,7 @@
           {%- endcase -%}
         </span>
         <div>
-          <p class="pt"><q>{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</q></p>
+          <p class="pt"><q>{% if p.url and p.url != empty %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</q></p>
           <p class="pa">
             {%- for a in p.authors -%}
               {%- unless forloop.first -%}
@@ -23,11 +24,11 @@
               {%- endunless -%}
               {%- if a contains "Flavien Ganter" -%}<span class="me">Flavien Ganter</span>{{ a | remove: "Flavien Ganter" }}{%- else -%}{{ a }}{%- endif -%}
             {%- endfor -%}.
-            {%- if p.journal %} {% if p.status == "rr" %}<span class="en">At</span><span class="fr">Pour</span> {% endif %}<span class="pv">{{ p.journal | replace: " & ", " &amp; " }}</span>{% if p.details %} {{ p.details }}{% endif %}.{% endif -%}
+            {%- if p.journal and p.journal != empty %} {% if p.status == "rr" %}<span class="en">At</span><span class="fr">Pour</span> {% endif %}<span class="pv">{{ p.journal | replace: " & ", " &amp; " }}</span>{% if p.details and p.details != empty %} {{ p.details }}{% endif %}.{% endif -%}
           </p>
-          {%- if p.links %}
+          {%- if p.links and p.links != empty %}
           <div class="plinks mono">
-            {%- for l in p.links %}
+            {%- for l in p.links %}{% if l.url and l.url != empty %}
             <a href="{{ l.url }}">
               {%- case l.type -%}
                 {%- when "preprint" -%}<span class="en">Pre-print</span><span class="fr">Pré-publication</span>
@@ -36,10 +37,10 @@
                 {%- else -%}<span class="en">{{ l.en }}</span><span class="fr">{{ l.fr }}</span>
               {%- endcase -%}
             </a>
-            {%- endfor %}
+            {%- endif %}{% endfor %}
           </div>
           {%- endif %}
-          {%- if p.award %}
+          {%- if p.award.en and p.award.en != empty %}
           <p class="award en"><span class="tag">Award</span>{{ p.award.en }}</p>
           <p class="award fr"><span class="tag">Prix</span>{{ p.award.fr }}</p>
           {%- endif %}

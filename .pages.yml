@@ -1,0 +1,117 @@
+# Pages CMS configuration (https://pagescms.org/docs/configuration/)
+# Form for editing _data/publications.yml from app.pagescms.org.
+# The three lists share the same fields, defined once (&publication) and reused (*publication).
+
+settings:
+  content:
+    merge: true   # keep any key of the data file that the form does not describe
+
+content:
+  - name: publications
+    label: Publications
+    type: file
+    path: _data/publications.yml
+    format: yaml
+    fields:
+      - name: articles
+        label: Articles à comité de lecture
+        description: Affichés dans cet ordre sur le site. Faites glisser une fiche pour la déplacer.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields: &publication
+          - name: status
+            label: Statut
+            description: À remplir seulement si l'article n'a pas encore d'année de publication. Le statut s'affiche alors à la place de l'année.
+            type: select
+            options:
+              placeholder: Aucun (afficher l'année)
+              values:
+                - { value: forthcoming, label: À paraître }
+                - { value: under_review, label: En cours d'évaluation }
+                - { value: rr, label: "R&R (affiche « At / Pour » devant la revue)" }
+                - { value: in_prep, label: En préparation }
+          - name: year
+            label: Année
+            type: number
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: url
+            label: Lien du titre
+            description: Adresse de l'article (DOI ou page de la revue). Facultatif.
+            type: string
+          - name: authors
+            label: Auteurs
+            description: Dans l'ordre de l'article. « Flavien Ganter » est mis en valeur automatiquement. Ajoutez * après un nom pour signaler une contribution égale (par exemple `Maria Abascal*`).
+            type: string
+            required: true
+            list:
+              min: 1
+          - name: journal
+            label: Revue
+            type: string
+          - name: details
+            label: Volume, numéro et pages
+            description: "Par exemple `31(1): 98–112`."
+            type: string
+          - name: links
+            label: Liens sous la fiche
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{type}{en}"
+            fields:
+              - name: type
+                label: Type
+                description: Choisissez un type courant, ou laissez vide et remplissez les libellés anglais et français ci-dessous.
+                type: select
+                options:
+                  placeholder: Autre (libellés ci-dessous)
+                  values:
+                    - { value: preprint, label: Pre-print / Pré-publication }
+                    - { value: appendix, label: Appendix }
+                    - { value: code, label: Replication code / Code de réplication }
+              - name: en
+                label: Libellé en anglais (type Autre seulement)
+                type: string
+              - name: fr
+                label: Libellé en français (type Autre seulement)
+                type: string
+              - name: url
+                label: Adresse
+                type: string
+                required: true
+          - name: award
+            label: Prix
+            description: Laissez vide s'il n'y a pas de prix.
+            type: object
+            fields:
+              - name: en
+                label: Texte en anglais
+                type: string
+              - name: fr
+                label: Texte en français
+                type: string
+
+      - name: in_progress
+        label: Travaux en cours
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields: *publication
+
+      - name: popular
+        label: Vulgarisation scientifique
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields: *publication
