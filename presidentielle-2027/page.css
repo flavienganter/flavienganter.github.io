@@ -1,0 +1,62 @@
+/* Page "Présidentielle 2027": builds on ../css/style.css (same variables) */
+
+/* no portrait on this page: no bleed into the right margin */
+:root{--bleed:0px;}
+@media (min-width:880px){ :root{--bleed:0px;} }
+
+/* the name stays in the top bar */
+header.site .brand{opacity:1;pointer-events:auto;}
+
+.page-head{padding-block:clamp(2.6rem,7vw,4.2rem) clamp(1.8rem,4vw,2.4rem);border-bottom:1px solid var(--line);}
+.page-head .sec-label{margin-bottom:1.2rem;}
+.page-title{font-family:var(--serif);font-weight:400;font-size:clamp(1.75rem,4.2vw,2.35rem);line-height:1.15;
+  letter-spacing:-.005em;color:var(--ink);margin:0 0 1rem;}
+.intro{margin:0;color:var(--ink-soft);max-width:38em;}
+
+.status{margin:2rem 0 0;padding:1rem 1.2rem;border:1px solid var(--line);color:var(--ink-soft);}
+
+.chart-block{padding-block:clamp(2.2rem,5vw,3rem) 0;}
+.chart-block .subhead{font-size:.82rem;}
+.chart-block .subhead .eq{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;}
+.method{padding-bottom:0;}
+.method .prose{margin-top:1rem;}
+.source{margin:1.4rem 0 0;font-size:.82em;line-height:1.5;color:var(--ink-faint);}
+
+/* ---------- charts ---------- */
+figure.chart{position:relative;margin:1.1rem 0 0;min-height:120px;
+  -webkit-tap-highlight-color:transparent;touch-action:pan-y;}
+figure.chart svg{display:block;overflow:visible;font-variant-numeric:lining-nums tabular-nums;}
+/* Unica One is meant for capitals: labels set in upper case */
+.chart .axis text, .chart .tick-label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;fill:var(--ink-faint);}
+.chart .grid line{stroke:var(--line-soft);stroke-width:1;shape-rendering:crispEdges;}
+.chart .grid line.zero{stroke:var(--line);}
+.chart .name{font-family:var(--serif);font-size:15px;font-weight:400;fill:var(--ink);}
+.chart .value{font-family:var(--serif);font-size:14.5px;font-weight:500;}
+.chart .end-label{font-family:var(--serif);font-size:13.5px;}
+.chart .end-label .v{font-weight:400;fill:var(--ink-soft);}
+.chart .key text{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;fill:var(--ink-soft);}
+.chart .row, .chart .series, .chart .end-label{transition:opacity .25s ease;}
+.chart .series path.line{transition:stroke .25s ease,opacity .25s ease;}
+.chart .dim{opacity:.22;}
+.chart .last-poll{stroke:var(--ink-faint);stroke-width:1;stroke-dasharray:3 3;shape-rendering:crispEdges;}
+.chart .rule{stroke:var(--ink-faint);stroke-width:1;shape-rendering:crispEdges;}
+
+/* tooltip */
+.tip{position:absolute;z-index:5;pointer-events:none;min-width:9.5rem;max-width:16rem;
+  background:var(--paper);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.06);
+  padding:.55rem .7rem .6rem;font-size:.84rem;line-height:1.35;color:var(--ink-body);
+  font-variant-numeric:lining-nums tabular-nums;opacity:0;transition:opacity .15s ease;}
+.tip.on{opacity:1;}
+.tip .hd{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.3rem;}
+.tip .who{font-weight:500;}
+.tip table{border-collapse:collapse;width:100%;}
+.tip td{padding:.06rem 0;}
+.tip td.n{text-align:right;padding-left:.9rem;white-space:nowrap;}
+.tip tr.hl td{font-weight:500;color:var(--ink);}
+.tip tr.sub td{color:var(--ink-soft);font-size:.92em;}
+.tip .dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.4rem;vertical-align:.05em;}
+
+@media (max-width:640px){
+  .chart .name{font-size:14px;}
+  .chart .end-label{font-size:12px;}
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Présidentielle 2027 · Flavien Ganter</title>
+<meta name="author" content="Flavien Ganter">
+<meta name="description" content="Agrégateur des sondages d’intentions de vote pour le premier tour de l’élection présidentielle française de 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Présidentielle 2027 : agrégateur de sondages">
+<meta property="og:description" content="Intentions de vote au premier tour de la présidentielle 2027, estimées à partir de tous les sondages publiés depuis février 2026.">
+<meta property="og:url" content="https://www.flavienganter.com/presidentielle-2027/">
+<link rel="canonical" href="https://www.flavienganter.com/presidentielle-2027/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Unica+One&display=swap" rel="stylesheet">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+<script>
+  /* Set language before first paint (no flash). Saved choice > browser language > French (this page). */
+  (function(){
+    var l = 'fr';
+    try { l = localStorage.getItem('lang') || ((navigator.language||'').slice(0,2)==='en' ? 'en' : 'fr'); } catch(e){}
+    document.documentElement.lang = l;
+  })();
+</script>
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="page.css">
+</head>
+
+<body id="top">
+
+<header class="site docked">
+  <div class="wrap navbar">
+    <a class="brand" href="../">Flavien Ganter</a>
+    <nav class="links mono" aria-label="Main">
+      <a href="https://github.com/flavienganter/polls-2027-election">GitHub<span class="arr" aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<div class="lang mono" role="group" aria-label="Language / Langue">
+  <button type="button" data-l="en">EN</button>
+  <span aria-hidden="true">/</span>
+  <button type="button" data-l="fr">FR</button>
+</div>
+
+<main class="wrap">
+
+  <div class="page-head">
+    <p class="sec-label mono"><span class="fr">Agrégateur de sondages</span><span class="en">Poll aggregator</span></p>
+    <h1 class="page-title">
+      <span class="fr">Présidentielle 2027 : les intentions de vote au premier tour</span>
+      <span class="en">France 2027: first-round voting intentions</span>
+    </h1>
+    <p class="intro">
+      <span class="fr">Estimations tirées de l’ensemble des sondages publiés depuis février 2026, en pourcentage des suffrages exprimés.</span>
+      <span class="en">Estimates drawn from all the polls published since February 2026, as a percentage of valid votes.</span>
+    </p>
+  </div>
+
+  <p id="data-status" class="status" hidden></p>
+
+  <section class="chart-block">
+    <div class="subhead first mono">
+      <span><span class="fr">Estimation actuelle</span><span class="en">Current estimate</span></span>
+      <span class="eq" data-meta="last-poll"></span>
+    </div>
+    <figure id="chart-latest" class="chart" aria-label="Estimation actuelle par candidat / Current estimate by candidate"></figure>
+  </section>
+
+  <section class="chart-block">
+    <div class="subhead mono">
+      <span><span class="fr">Évolution depuis février 2026</span><span class="en">Since February 2026</span></span>
+      <span class="eq" data-meta="last-poll"></span>
+    </div>
+    <figure id="chart-evolution" class="chart" aria-label="Évolution des intentions de vote / Voting intentions over time"></figure>
+  </section>
+
+  <section class="chart-block method">
+    <div class="subhead mono"><span><span class="fr">Méthode</span><span class="en">Method</span></span></div>
+    <div class="prose">
+      <p class="fr">Ces estimations agrègent tous les sondages d’intentions de vote publiés depuis février 2026, à partir des notices de la <a href="https://www.commission-des-sondages.fr/notices/">Commission des sondages</a>. Le modèle, bayésien et estimé avec Stan, s’inspire de <a href="https://hdsr.mitpress.mit.edu/pub/nw1dzd02/release/1">Heidemanns, Gelman et Morris (2020)</a>. Pour chaque candidat, il suit une tendance qui évolue de semaine en semaine et tient compte des écarts propres à chaque institut et à chaque sondage, de l’arrondi des résultats publiés et du scénario testé. Les résultats décrivent l’état de l’opinion à une date donnée ; ce ne sont pas des prévisions.</p>
+      <p class="en">These estimates pool every voting-intention poll published since February 2026, using the reports filed with the <a href="https://www.commission-des-sondages.fr/notices/">Commission des sondages</a>. The model is Bayesian, estimated with Stan, and builds on <a href="https://hdsr.mitpress.mit.edu/pub/nw1dzd02/release/1">Heidemanns, Gelman and Morris (2020)</a>. For each candidate, it follows a trend that changes from week to week and accounts for differences between polling firms and between polls, for the rounding of published results, and for the scenario tested. The results describe the state of opinion at a given date; they are not forecasts.</p>
+      <p id="scenario-note"></p>
+      <p class="fr">Le code, les données et les détails du modèle sont disponibles sur <a href="https://github.com/flavienganter/polls-2027-election">GitHub</a>.</p>
+      <p class="en">The code, the data and the details of the model are available on <a href="https://github.com/flavienganter/polls-2027-election">GitHub</a>.</p>
+    </div>
+    <p class="source" id="source-note"></p>
+  </section>
+
+  <p class="fleuron"><a href="#top" title="Haut de page / Back to top" aria-label="Back to top">❡</a></p>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="page.js"></script>
+<script src="chart-latest.js"></script>
+<script src="chart-evolution.js"></script>
+</body>
+</html>
