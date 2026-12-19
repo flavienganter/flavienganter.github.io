@@ -43,10 +43,7 @@ q:lang(fr){quotes:"« " " »" "“" "”";}
 q:lang(en){quotes:"“" "”" "‘" "’";}
 
 /* prose links: dashed hairline, red on hover */
-.prose a, .pub a, .contact a{
-  border-bottom:1px dashed rgba(0,0,0,.25);
-  transition:color .15s ease,border-color .15s ease;
-}
+.prose a, .pub a, .contact a{border-bottom:1px dashed rgba(0,0,0,.25);}
 .prose a:hover, .pub a:hover, .contact a:hover{color:var(--accent);border-bottom:1px solid var(--accent-soft);}
 
 /* ---------- header ---------- */
@@ -68,7 +65,7 @@ header.site.docked::after{transform:none;opacity:1;}
 .brand:hover{color:var(--accent);}
 header.site.docked .brand{pointer-events:auto;}
 nav.links{display:flex;align-items:center;gap:clamp(.9rem,2.6vw,1.8rem);line-height:1;}
-nav.links a{line-height:1;color:var(--ink-soft);text-decoration:underline 1px transparent;text-underline-offset:5px;transition:color .15s,text-decoration-color .15s;}
+nav.links a{line-height:1;color:var(--ink-soft);text-decoration:underline 1px transparent;text-underline-offset:5px;}
 nav.links a:hover{color:var(--accent);text-decoration-color:var(--accent-soft);}
 
 /* language switch: small tag fixed to the bottom edge (no bottom border, as if it ran off the page),
@@ -94,12 +91,12 @@ h1.name{
   transform-origin:0 50%;will-change:transform;
 }
 /* a touch heavier than Unica's single weight: ink stroke painted under the letters */
-h1.name a{display:inline-block;position:relative;transition:color .2s;-webkit-text-stroke:.45px currentColor;paint-order:stroke fill;}
+h1.name a{display:inline-block;position:relative;-webkit-text-stroke:.45px currentColor;paint-order:stroke fill;}
 h1.name a:hover{color:var(--accent);}
 .role{font-style:italic;font-size:1.08em;font-weight:300;color:var(--ink);margin:1rem 0 .2rem;line-height:1.35;}
 .affil{color:var(--ink-soft);margin:0;line-height:1.4;}
 .actions{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:1.9rem;}
-.actions a{color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:3px;transition:color .15s,border-color .15s;}
+.actions a{color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:3px;}
 .actions a:hover{color:var(--accent);border-color:var(--accent);}
 
 figure.portrait{margin:0;width:clamp(160px,22vw,210px);}
@@ -171,7 +168,7 @@ address{font-style:normal;}
    and set outside the link box so it never extends the underline. */
 nav.links a, .actions a, .contact a{position:relative;}
 .arr{position:absolute;left:100%;top:50%;transform:translateY(-50%);line-height:1;margin-left:.3em;font-family:var(--mono);font-weight:400;letter-spacing:0;
-  color:var(--accent);opacity:0;transition:opacity .15s;pointer-events:none;}
+  color:var(--accent);opacity:0;pointer-events:none;}
 a:hover > .arr{opacity:1;}
 .contact .arr{font-size:.62em;transform:translateY(-38%);}  /* centred on the capitals of the serif text */
 .actions .arr{transform:translateY(-68%);}  /* link box has 3px of underline padding */
@@ -180,10 +177,10 @@ a:hover > .arr{opacity:1;}
 #contact{padding-bottom:0;}
 /* ❡ sits two thirds of the way down the space after Contact */
 .fleuron{margin:0;padding:5.5rem 0 2.75rem;line-height:1;}
-.fleuron a{font-size:1.9rem;color:#8a8a8a;transition:color .2s;}
+.fleuron a{font-size:1.9rem;color:#8a8a8a;}
 .fleuron a:hover{color:var(--accent);}
 
-/* default hover transition for links and buttons that set none of their own */
+/* one soft hover transition for every link and button */
 a, a *, .lang button{transition-property:color,border-color,text-decoration-color,background-color,opacity;
   transition-duration:.35s;transition-timing-function:ease;}
 
@@ -193,13 +190,12 @@ a, a *, .lang button{transition-property:color,border-color,text-decoration-colo
   .d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.35s}
   @keyframes rise{to{opacity:1;transform:none;}}
 }
-@media (prefers-reduced-motion:reduce){ a, a *, .lang button{transition-duration:0s;} }
+@media (prefers-reduced-motion:reduce){ a, a *, .lang button, .brand{transition-duration:0s;} }
 
 /* ---------- small screens ---------- */
 @media (max-width:640px){
   nav.links{gap:.7rem;font-size:.72rem;letter-spacing:.08em;}
   /* on phones the docked name needs the room: links fade out */
-  nav.links > a{transition:opacity .25s,color .15s;}
   header.site.docked nav.links > a{opacity:0;pointer-events:none;}
   .brand{font-size:.8rem;}
   .hero{grid-template-columns:1fr;align-items:start;}
