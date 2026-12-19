@@ -1,0 +1,49 @@
+{%- comment -%}
+  Renders one list of publications from _data/publications.yml.
+  Usage: {% include publist.html items=site.data.publications.articles %}
+{%- endcomment -%}
+<ol class="publist">
+{%- for p in include.items %}
+      <li class="pub">
+        <span class="py mono">
+          {%- case p.status -%}
+            {%- when "forthcoming" -%}<span class="en">Forth.</span><span class="fr">À paraître</span>
+            {%- when "under_review" -%}<span class="en">Under review</span><span class="fr">En cours d’évaluation</span>
+            {%- when "rr" -%}R&amp;R
+            {%- when "in_prep" -%}<span class="en">In prep.</span><span class="fr">En prép.</span>
+            {%- else -%}{{ p.year }}
+          {%- endcase -%}
+        </span>
+        <div>
+          <p class="pt"><q>{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</q></p>
+          <p class="pa">
+            {%- for a in p.authors -%}
+              {%- unless forloop.first -%}
+                {%- if forloop.last -%}{% if forloop.length > 2 %},{% endif %} <span class="en">and</span><span class="fr">et</span> {% else %}, {% endif -%}
+              {%- endunless -%}
+              {%- if a contains "Flavien Ganter" -%}<span class="me">Flavien Ganter</span>{{ a | remove: "Flavien Ganter" }}{%- else -%}{{ a }}{%- endif -%}
+            {%- endfor -%}.
+            {%- if p.journal %} {% if p.status == "rr" %}<span class="en">At</span><span class="fr">Pour</span> {% endif %}<span class="pv">{{ p.journal | replace: " & ", " &amp; " }}</span>{% if p.details %} {{ p.details }}{% endif %}.{% endif -%}
+          </p>
+          {%- if p.links %}
+          <div class="plinks mono">
+            {%- for l in p.links %}
+            <a href="{{ l.url }}">
+              {%- case l.type -%}
+                {%- when "preprint" -%}<span class="en">Pre-print</span><span class="fr">Pré-publication</span>
+                {%- when "appendix" -%}Appendix
+                {%- when "code" -%}<span class="en">Replication code</span><span class="fr">Code de réplication</span>
+                {%- else -%}<span class="en">{{ l.en }}</span><span class="fr">{{ l.fr }}</span>
+              {%- endcase -%}
+            </a>
+            {%- endfor %}
+          </div>
+          {%- endif %}
+          {%- if p.award %}
+          <p class="award en"><span class="tag">Award</span>{{ p.award.en }}</p>
+          <p class="award fr"><span class="tag">Prix</span>{{ p.award.fr }}</p>
+          {%- endif %}
+        </div>
+      </li>
+{%- endfor %}
+    </ol>

@@ -1,0 +1,154 @@
+# Publications affichées dans la section Recherche du site.
+# GitHub Pages construit la page à partir de ce fichier à chaque mise en ligne.
+#
+# Trois listes : articles (à comité de lecture), in_progress (travaux en cours),
+# popular (vulgarisation). Elles s'affichent dans l'ordre où les fiches sont écrites.
+#
+# Champs d'une fiche (seuls title et authors sont obligatoires) :
+#   year:     année, affichée dans la colonne de gauche ;
+#   status:   à la place de l'année : forthcoming (À paraître), under_review
+#             (En cours d'évaluation), rr (R&R) ou in_prep (En préparation).
+#             Avec rr, la revue s'affiche précédée de « At / Pour », pour qu'on
+#             ne la lise pas comme une acceptation ;
+#   title:    titre, entre guillemets droits " " ;
+#   url:      lien du titre (facultatif) ;
+#   authors:  liste entre crochets, dans l'ordre. « Flavien Ganter » est mis en
+#             valeur automatiquement. Ajouter * après un nom pour la contribution égale ;
+#   journal:  nom de la revue, en italique ;
+#   details:  volume, numéro et pages, par exemple "31(1): 98–112" ;
+#   links:    liens sous la fiche. Types prévus : preprint, appendix, code.
+#             Pour un autre lien, donner les libellés en et fr (voir l'exemple
+#             « conjacp R function ») ;
+#   award:    prix, avec un texte en et un texte fr.
+#
+# Attention : l'indentation compte (deux espaces par niveau, pas de tabulation).
+# Un titre qui contient « : » doit être entre guillemets.
+
+articles:
+
+  - status: forthcoming
+    title: "Network Externalities, Community Structure, and Inequality in Migration Diffusion: Evidence from Mexico–U.S. Migration in 1965–2018"
+    url: https://doi.org/10.1177/00027642261497105
+    authors: [Flavien Ganter, Filiz Garip]
+    journal: American Behavioral Scientist
+    links:
+      - type: preprint
+        url: https://osf.io/preprints/socarxiv/xvn4t_v1
+
+  - status: forthcoming
+    title: "Same Place, Same Consequences? Local Context and Educational Attainment among Children of Immigrants and Natives in France"
+    url: https://journals.sagepub.com/doi/10.1177/01979183261503557
+    authors: [Francisco Lara-García, Flavien Ganter, Andreas Wimmer]
+    journal: International Migration Review
+    links:
+      - type: preprint
+        url: https://osf.io/preprints/socarxiv/8er3s_v1
+      - type: appendix
+        url: https://journals.sagepub.com/doi/suppl/10.1177/01979183261503557/suppl_file/sj-pdf-1-mrx-10.1177_01979183261503557.pdf
+
+  - year: 2023
+    title: "Identification of Preferences in Forced-Choice Conjoint Experiments: Reassessing the Quantity of Interest"
+    url: https://www.cambridge.org/core/journals/political-analysis/article/identification-of-preferences-in-forcedchoice-conjoint-experiments-reassessing-the-quantity-of-interest/E6C7719AD2EF30514C2EC4396FD0D928
+    authors: [Flavien Ganter]
+    journal: Political Analysis
+    details: "31(1): 98–112"
+    links:
+      - type: preprint
+        url: https://osf.io/preprints/socarxiv/e638u/
+      - type: appendix
+        url: https://osf.io/q54kn/
+      - type: code
+        url: https://github.com/flavienganter/preferences-conjoint-experiments
+      - en: conjacp R function
+        fr: Fonction R conjacp
+        url: https://github.com/flavienganter/preferences-conjoint-experiments/tree/90ad9571b2fe1edc75ad5867f5a9e907c7183cef/Functions
+    award:
+      en: "Clifford Clogg Award, Best Graduate Student Paper · ASA Methodology · 2022"
+      fr: "Prix Clifford Clogg, meilleur article de doctorant·e · Section Méthodologie de l’ASA · 2022"
+
+  - year: 2023
+    title: "Greater Diversity or Fewer Whites? Disentangling Heterogeneity and Non-White Share at Macro and Micro Levels"
+    url: https://journals.sagepub.com/doi/10.1177/23780231231196507
+    authors: [Maria Abascal, Flavien Ganter, Delia Baldassarri]
+    journal: "Socius: Sociological Research for a Dynamic World"
+    details: "9"
+    links:
+      - type: preprint
+        url: https://osf.io/preprints/socarxiv/ve4aw
+      - type: appendix
+        url: https://osf.io/9nm2f/
+
+  - year: 2022
+    title: "Know it when you see it? The qualities of the communities people describe as <q>diverse</q> (or not)"
+    url: https://journals.sagepub.com/doi/10.1177/15356841221108901
+    authors: [Maria Abascal*, Flavien Ganter*]
+    journal: City & Community
+    details: "21(4): 314–339"
+    links:
+      - type: preprint
+        url: https://osf.io/preprints/socarxiv/rvfjw/
+      - type: appendix
+        url: https://osf.io/a6q5w/
+      - en: ASA Podcast
+        fr: Podcast de l’ASA
+        url: https://sagesociology.libsyn.com/city-community-know-it-when-you-see-it-the-qualities-of-the-communities-people-describe-as-diverse-or-not
+
+  - year: 2021
+    title: "The cumulative risk of jail incarceration"
+    url: https://www.pnas.org/content/118/16/e2023429118
+    authors: [Bruce Western, Jacklyn Davis*, Flavien Ganter*, Natalie Smith*]
+    journal: Proceedings of the National Academy of Sciences
+    details: "118(16)"
+
+in_progress:
+
+  - status: under_review
+    title: "Perceived Social Distance, Symbolic Boundaries, and Everyday Classifications: The Imagined Topography of the Social Space in the United States"
+    authors: [Flavien Ganter]
+
+  - status: in_prep
+    title: "Laying the Tracks: Selectivity of Pioneer Migrants and Diffusion of Mexico–U.S. Migration"
+    authors: [Filiz Garip, Flavien Ganter]
+
+  - status: in_prep
+    title: "The Long Road to Spatial Assimilation: Long-Term Residential Trajectories of Immigrants in France, 1975–2022"
+    authors: [Flavien Ganter, Sorana Toma]
+
+  - status: in_prep
+    title: "Relational Clustering without Unit-Level Identification"
+    authors: [Flavien Ganter]
+
+  - status: in_prep
+    title: "Uncovering Mechanism Heterogeneity in Diverse Populations: A Framework"
+    authors: [Flavien Ganter]
+
+  - status: in_prep
+    title: "Cross-Cutting Social Cleavages, Perceived Intra-Group Heterogeneity, and Ethnoracial Boundaries in the United States"
+    authors: [Flavien Ganter]
+
+  - status: in_prep
+    title: "Immigration Replenishment, Residential Segregation, and the Reconfiguration of Ethnoracial Boundaries in the United States"
+    authors: [Flavien Ganter]
+
+popular:
+
+  - year: 2017
+    title: "Les sciences sociales face aux phénomènes de radicalisation"
+    url: https://shs.cairn.info/revue-regards-croises-sur-l-economie-2017-1-page-132
+    authors: [Flavien Ganter]
+    journal: Regards croisés sur l’économie
+    details: "20(1): 132–135"
+
+  - year: 2016
+    title: "L’économie au secours du politique ? Éditorial"
+    url: https://shs.cairn.info/revue-regards-croises-sur-l-economie-2016-1-page-7
+    authors: [Flavien Ganter, Sébastien Grobon]
+    journal: Regards croisés sur l’économie
+    details: "18(1): 7–9"
+
+  - year: 2016
+    title: "Comment les électeurs décident-ils ? Les approches sociologiques du vote"
+    url: https://shs.cairn.info/revue-regards-croises-sur-l-economie-2016-1-page-165
+    authors: [Flavien Ganter]
+    journal: Regards croisés sur l’économie
+    details: "18(1): 165–169"
