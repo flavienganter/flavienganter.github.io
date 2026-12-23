@@ -80,6 +80,7 @@ var PE = (function(){
     });
     data.lastPoll = parseDate(data.meta.last_poll);
     data.updated = parseDate(data.meta.updated);
+    data.checked = parseDate(data.meta.checked || data.meta.updated);
     return data;
   }
 
@@ -89,7 +90,8 @@ var PE = (function(){
     var houses = data.meta.houses, list = houses.slice(0, -1).join(', ') + t(' et ', ' and ') + houses[houses.length - 1];
     d3.select('#source-note').text(
       t('Source : enquêtes ', 'Source: polls by ') + list + '. ' +
-      t('Dernière mise à jour : ', 'Last updated: ') + longDate(data.updated) + '.');
+      t('Dernière estimation du modèle : ', 'Model last estimated: ') + longDate(data.updated) + '. ' +
+      t('Dernière vérification des sondages publiés : ', 'Last check for new polls: ') + longDate(data.checked) + '.');
   }
 
   var data = null;
