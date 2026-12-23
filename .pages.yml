@@ -75,7 +75,7 @@ content:
                   values:
                     - { value: preprint, label: Pre-print / Pré-publication }
                     - { value: appendix, label: Appendix }
-                    - { value: code, label: Replication code / Code de réplication }
+                    - { value: code, label: Replication materials / Matériel de réplication }
               - name: en
                 label: Libellé en anglais (type Autre seulement)
                 type: string
